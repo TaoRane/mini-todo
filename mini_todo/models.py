@@ -13,6 +13,7 @@ class Task:
     id: int
     title: str
     done: bool = False
+    priority: int = 0
     created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat(timespec="seconds"))
 
     def to_dict(self) -> dict:
@@ -20,6 +21,7 @@ class Task:
             "id": self.id,
             "title": self.title,
             "done": self.done,
+            "priority": self.priority,
             "created_at": self.created_at,
         }
 
@@ -29,5 +31,6 @@ class Task:
             id=int(data["id"]),
             title=str(data["title"]),
             done=bool(data.get("done", False)),
+            priority=int(data.get("priority", 0)),
             created_at=str(data.get("created_at", "")),
         )
