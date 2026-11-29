@@ -1,0 +1,16 @@
+# Python 运行产物
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 本机数据与编辑器
+.todo.json
+.vscode/
+.idea/
+.DS_Store
