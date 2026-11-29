@@ -8,6 +8,9 @@
 # 新增任务
 python -m mini_todo add "学会 git"
 
+# 新增高优先级任务（-p 越大越靠前）
+python -m mini_todo add "把项目推上 GitHub" -p 2
+
 # 列出未完成的任务
 python -m mini_todo list
 

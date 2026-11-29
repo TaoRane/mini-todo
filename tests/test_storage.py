@@ -38,6 +38,10 @@ class JsonStoreTest(unittest.TestCase):
         with self.assertRaises(KeyError):
             JsonStore(self.db).remove(999)
 
+    def test_priority_survives_roundtrip(self) -> None:
+        JsonStore(self.db).add("重要的事", priority=3)
+        self.assertEqual(JsonStore(self.db).list()[0].priority, 3)
+
 
 if __name__ == "__main__":
     unittest.main()

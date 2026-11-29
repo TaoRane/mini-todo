@@ -31,8 +31,8 @@ class JsonStore:
     def _next_id(self) -> int:
         return max((task.id for task in self.tasks), default=0) + 1
 
-    def add(self, title: str) -> Task:
-        task = Task(id=self._next_id(), title=title)
+    def add(self, title: str, priority: int = 0) -> Task:
+        task = Task(id=self._next_id(), title=title, priority=priority)
         self.tasks.append(task)
         self.save()
         return task
